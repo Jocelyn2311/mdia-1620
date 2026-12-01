@@ -188,30 +188,3 @@ checkDrink(horse3, selectedDrink);
 checkDrink(horse4, selectedDrink);
 
 let horsesToMove = [horse1, horse2, horse3, horse4];
-
-let isDark = true;
-
-function moveHorsesOutside(horsesToMove, isDark) {
-    for (const horse of horsesToMove) {
-        if (isDark === false && horse.isHorseInside === true) {
-            horse.isHorseInside = false;
-            console.log(horse.name + " is outside in the sun for morning! ");
-        } else if (isDark === true && horse.isHorseInside === false) {
-            horse.isHorseInside = true;
-            console.log(horse.name + " is back inside for bedtime! ");
-        }
-    }
-}
-
-moveHorsesOutside(horsesToMove, isDark);
-
-function feedHorses(horses) {
-    for (const horse of horses) {
-        if (horse.isHorseInside === false) {
-            horse.isHorseInside = true;
-            console.log(horse.name + " is back inside! ");
-        }
-        console.log(horse.name + " is eating " + horse.favoriteTreat);
-    }
-}
-feedHorses(horses);
