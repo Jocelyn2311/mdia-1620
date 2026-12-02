@@ -78,13 +78,35 @@
 // Initialize a method on your horses that moves them inside if they are outside, and
 // vice versa.
 
+/*
+  STABLES - PERSONAL JAVASCRIPT STUDY NOTES
+
+  // means a single-line comment.
+  Comments explain code and do not run.
+
+  Important symbols:
+  =   assign a value
+  === compare value and data type
+  ()  function parameters, arguments, conditions
+  {}  code blocks and objects
+  []  arrays and array indexes
+  .   access an object property
+*/
+
+// ===== OBJECTS AND VARIABLES =====
+
+// let creates a variable.
+// {} creates an object.
+// Properties store information using key: value.
+// Strings use quotes, numbers do not, booleans are true/false.
+
 let horse1 = {
-    name: "Mango",
-    nickName: "Xoai",
-    favoriteTreat: "candy",
-    age: 12,
-    monthlyRent: 20,
-    isHorseInside: true,
+    name: "Mango", //string
+    nickName: "Xoai", //string
+    favoriteTreat: "candy", //string
+    age: 12, //number
+    monthlyRent: 20, //number
+    isHorseInside: true, //boolean
     favoriteFood: "pho",
     favoriteDrink: "matcha",
 };
@@ -169,6 +191,14 @@ function findTreat(horses, selectedTreat) {
         }
     }
 }
+// FIX:
+// Remove else and keep the second console.log after the if.
+
+// if (horse.favoriteTreat === selectedTreat) {
+//     console.log(horse.name + " likes " + selectedTreat);
+//     return;
+// }
+// console.log(horse.name + " does not like " + selectedTreat);
 
 findTreat(horses, selectedTreat);
 
@@ -194,14 +224,31 @@ let isDark = true;
 function moveHorsesOutside(horsesToMove, isDark) {
     for (const horse of horsesToMove) {
         if (isDark === false && horse.isHorseInside === true) {
+            // FIX: if (!isDark && horse.isHorseInside)
             horse.isHorseInside = false;
             console.log(horse.name + " is outside in the sun for morning! ");
         } else if (isDark === true && horse.isHorseInside === false) {
+            // FIX: else if (isDark && !horse.isHorseInside)
             horse.isHorseInside = true;
             console.log(horse.name + " is back inside for bedtime! ");
         }
     }
 }
+
+// ! means NOT.
+// && means AND.
+// !isDark means it is NOT dark.
+
+// = means ASSIGNMENT.
+// === means STRICT EQUALITY.
+
+// EXAMPLE:
+// horse.isHorseInside = true;
+// This changes the property to true.
+
+// EXAMPLE:
+// horse.isHorseInside === true
+// This compares values and returns true or false.
 
 moveHorsesOutside(horsesToMove, isDark);
 
@@ -215,3 +262,65 @@ function feedHorses(horses) {
     }
 }
 feedHorses(horses);
+
+// FUNCTION PARAMETERS AND ARGUMENTS
+
+// Parameters are variables in a function declaration.
+
+// EXAMPLE:
+// function checkDrink(horse, selectedDrink)
+
+// Arguments are values passed when calling a function.
+
+// EXAMPLE:
+// checkDrink(horse1, "redbull");
+
+// RETURN VS CONSOLE.LOG
+
+// return sends a value back to the caller.
+// console.log displays information.
+// return also ends the function.
+
+// EXAMPLE:
+// function nickName(horse) {
+//     return horse.nickName;
+// }
+
+// let result = nickName(horse1);
+// console.log(result);
+
+// LOOP REVIEW
+
+// for...of goes through items in an iterable, such as an array.
+
+// EXAMPLE:
+// for (const horse of horses) {
+//     console.log(horse.name);
+// }
+
+// The loop checks each horse one by one.
+// horse is the current item.
+// horses is the array.
+
+//Bonus question
+
+function changeLocation() {
+    this.isHorseInside = !this.isHorseInside;
+
+    if (this.isHorseInside) {
+        console.log(this.name + " moved inside!");
+    } else {
+        console.log(this.name + " moved outside!");
+    }
+}
+
+// Add the method to each horse
+for (const horse of horses) {
+    horse.changeLocation = changeLocation;
+}
+
+// Call the methods
+horse1.changeLocation();
+horse2.changeLocation();
+horse3.changeLocation();
+horse4.changeLocation();
